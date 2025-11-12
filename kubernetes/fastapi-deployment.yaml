@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-service
+  namespace: demo-app
+spec:
+  selector:
+    app: fastapi-crud
+  ports:
+    - port: 8085
+      targetPort: 8085
+  type: LoadBalancer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-crud-deployment
+  namespace: demo-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi-crud
+  template:
+    metadata:
+      labels:
+        app: fastapi-crud
+    spec:
+      containers:
+      - name: fastapi-crud
+        image: tuusuario/fastapi-crud:latest
+        ports:
+        - containerPort: 8085
+        env:
+        - name: DATABASE_URL
+          value: "postgresql://postgres:postgres@postgres-service.demo-app.svc.cluster.local:2392/demo"
