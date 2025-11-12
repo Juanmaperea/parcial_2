@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
       - name: fastapi-crud
-        image: tuusuario/fastapi-crud:latest
+        image: juankarlos1517/fastapi-crud:latest
         ports:
         - containerPort: 8085
         env:
